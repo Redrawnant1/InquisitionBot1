@@ -18,7 +18,7 @@ tails = 0
 
 const starterEncouragements = [
   "Cheer up baby!", 
-  "Hang in there.", 
+  "Hang in there.",
   "You are a great person.",
   "Keep fighting!",
   "Hwaiting!",
@@ -69,7 +69,7 @@ const catOptions = {
 };
 
 function getCat(){
-  fetch('https://api.thecatapi.com/v1/images/search?format=json?api_key=15b80660-f787-41a9-9883-32eeb6e61353')
+  fetch(`https://api.thecatapi.com/v1/images/search?format=json&api_key=${process.env.CAT_API_KEY || ''}`)
   .then(
     function(response) {
       response.json().then(function(data) {
@@ -236,7 +236,7 @@ function getJoke(){
 function getCat(){
   return fetch ("https://api.thecatapi.com/v1/images/search", {
     headers: {
-      'x-api-key': '15b80660-f787-41a9-9883-32eeb6e61353'
+      'x-api-key': process.env.CAT_API_KEY || ''
     }
   }).then(res => {
     return res.json()
